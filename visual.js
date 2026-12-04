@@ -15,4 +15,4 @@ function buyStock(id){let b=getBiz(id),t=types[b.type];show(`<h2>Бараа та
 function confirmStock(id){let b=getBiz(id),n=Math.floor(Number($('qty').value)),t=types[b.type];if(!Number.isFinite(n)||n<1||n>10000)return say('Тоо хэмжээг шалгана уу.');if(!pay(n*t.cost,'Бараа татан авалт')){let msg=$('modalBody');if(!msg.querySelector('.stock-error'))msg.insertAdjacentHTML('beforeend','<p class="negative stock-error">Мөнгө хүрэлцэхгүй байна.</p>');return}b.stock+=n;modal.close();render()}
 function go(p){page=p;active=null;notice='';render();window.scrollTo(0,0)}
 const originalRender=render;render=function(){originalRender();document.querySelectorAll('footer button').forEach((el,i)=>{let p=['city','business','finance','assets','profile'][i];el.classList.toggle('selected',page===p||(p==='business'&&page==='detail'))});};
-render();setInterval(tick,12500);
+render();setInterval(()=>tick(),12500);

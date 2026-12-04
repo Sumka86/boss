@@ -3,7 +3,7 @@ const civicNames=['Сургууль','Цэцэрлэг','Эмнэлэг','Офф
 function landmark(p){return p.i===3?0:p.i===6?1:p.i===9?2:p.i===12?3:p.i===14?4:-1}
 function civic(p){return !owned(p.id)&&landmark(p)>=0}
 function rival(p){return !owned(p.id)&&!civic(p)&&[2,5,10,13].includes(p.i)?p.i===2?0:p.i===5?1:p.i===10?(p.c>=1?2:0):(p.c>=2?3:1):-1}
-function localMarket(c,z,t,h=s.hour){let a=types[t],population=cities[c][1],share=[.22,.34,.34,.1][z],open=h>=9&&h<=18,weights=t===0?[.65,.65,.9,1.8,1.8,1.1,.7,.7,.8,.9]:t===1?[.7,.8,.8,.9,1,1,1,1.1,1.3,1.4]:[.8,.9,1,1.1,1.2,1.1,1,1,.9,1];return open?population*a.freq*share*weights[h-9]/weights.reduce((x,y)=>x+y,0):0}
+function localMarket(c,z,t,h=s.hour){let a=types[t],population=typeof population19==='function'?population19(c):cities[c][1],share=[.22,.34,.34,.1][z],open=h>=9&&h<=18,weights=t===0?[.65,.65,.9,1.8,1.8,1.1,.7,.7,.8,.9]:t===1?[.7,.8,.8,.9,1,1,1,1.1,1.3,1.4]:[.8,.9,1,1.1,1.2,1.1,1,1,.9,1];return open?population*a.freq*share*weights[h-9]/weights.reduce((x,y)=>x+y,0):0}
 function competition(c,z,t){let total=cities[c][1]*types[t].freq*[.22,.34,.34,.1][z];return Math.max(t===3?1:3,Math.round(total/(t===3?.35:t===2?12:55)))}
 function attraction(b){let p=prop(b.id),t=types[b.type];return clamp(Math.pow(b.price/t.price,-1.5),.15,2)*(.5+b.rating/100)*t.fit[p.z]*(b.adUntil>s.day?1.35:1)}
 function demandAt13(b,h=s.hour){let p=prop(b.id),pool=localMarket(p.c,p.z,b.type,h),peers=s.businesses.filter(x=>{let q=prop(x.id);return x.type===b.type&&q.c===p.c&&q.z===p.z&&!owned(x.id)?.overdue});return pool*attraction(b)/(competition(p.c,p.z,b.type)+peers.reduce((n,x)=>n+attraction(x),0))};
